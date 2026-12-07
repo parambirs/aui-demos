@@ -1,104 +1,174 @@
----
-layout: components
-title: Sortable table
----
+<!DOCTYPE html>
+<html>
 
-<section class="aui-page-panel-content">
-  <h2>Summary</h2>
-  <p>
-    Sortable table adds on to the core Tables component, allowing the table to be
-    sorted by the header row. Some custom sorting options are available.
-  </p>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <title>Sortable table</title>
 
-  <h3>Example</h3>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
 
-  <div class="aui-flatpack-example">
-    <table id="delayedSortedTable" class="aui aui-table-sortable">
-      <thead>
-        <tr>
-          <th class="aui-table-column-issue-key">Issue key</th>
-          <th>Name</th>
-          <th>Age</th>
-          <th class="aui-table-column-unsortable">Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>TEST-12</td>
-          <td>Cannot sort tables</td>
-          <td>2</td>
-          <td>Table sorting should be allowed</td>
-        </tr>
-        <tr>
-          <td>WIN-87</td>
-          <td>Issue Page doesn't load in IE</td>
-          <td>7</td>
-          <td>When loading issue page on IE it doesn't show</td>
-        </tr>
-        <tr>
-          <td>DRINK-7</td>
-          <td>Vending Machine is empty</td>
-          <td>1</td>
-          <td>Blocker</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+    <!--  AUI Core -->
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
 
-  <div class="aui-flatpack-example">
-    <table class="aui">
-      <thead>
-        <tr>
-          <th id="name">Name</th>
-          <th id="type">Type</th>
-          <th id="order">Order</th>
-          <th id="action">Action</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td headers="name">Default</td>
-          <td headers="type">Internal Directory</td>
-          <td class="order" headers="order">
-            <ul class="menu">
-              <li>
-                <a class="down" href="#">Down</a>
-              </li>
-            </ul>
-          </td>
-          <td class="action" headers="action">
-            <ul class="menu">
-              <li>
-                <a href="#">An Action</a>
-              </li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td headers="name">Corporate LDAP</td>
-          <td headers="type">Microsoft Active Directory</td>
-          <td class="order" headers="order">
-            <ul class="menu">
-              <li>
-                <a class="up" href="#">Up</a>
-              </li>
-              <li>
-                <a class="down" href="#">Down</a>
-              </li>
-            </ul>
-          </td>
-          <td class="action" headers="action">
-            <ul class="menu">
-              <li>
-                <a href="#">An Action</a>
-              </li>
-              <li>
-                <a href="#">Another Action</a>
-              </li>
-            </ul>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+    <!-- AUI Experimental components -->
+    <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
+
+    <!-- AUI Datepicker and Soy templates -->
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
+
+    <style>
+    .aui-flatpack-example {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        margin: 10px 0 20px 0;
+        padding: 20px;
+    }
+    </style>
+  </head>
+
+  <body class="aui-page-fixed">
+    <div id="page">
+      <header id="header" role="banner">
+        <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+          <div class="aui-header-inner">
+            <div class="aui-header-primary">
+              <h1 id="logo" class="aui-header-logo aui-header-logo-aui">
+                <a href="/"><span class="aui-header-logo-device">AUI</span></a>
+              </h1>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <section id="content" role="main">
+        <header class="aui-page-header">
+          <div class="aui-page-header-inner">
+            <div class="aui-page-header-main">
+              <h1>Sortable table</h1>
+            </div>
+          </div>
+        </header>
+        <div class="aui-page-panel">
+          <div class="aui-page-panel-inner">
+            <section class="aui-page-panel-content">
+              <h2>Summary</h2>
+              <p>
+                Sortable table adds on to the core Tables component, allowing the table to be
+                sorted by the header row. Some custom sorting options are available.
+              </p>
+
+              <h3>Example</h3>
+
+              <div class="aui-flatpack-example">
+                <table id="delayedSortedTable" class="aui aui-table-sortable">
+                  <thead>
+                    <tr>
+                      <th class="aui-table-column-issue-key">Issue key</th>
+                      <th>Name</th>
+                      <th>Age</th>
+                      <th class="aui-table-column-unsortable">Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>TEST-12</td>
+                      <td>Cannot sort tables</td>
+                      <td>2</td>
+                      <td>Table sorting should be allowed</td>
+                    </tr>
+                    <tr>
+                      <td>WIN-87</td>
+                      <td>Issue Page doesn't load in IE</td>
+                      <td>7</td>
+                      <td>When loading issue page on IE it doesn't show</td>
+                    </tr>
+                    <tr>
+                      <td>DRINK-7</td>
+                      <td>Vending Machine is empty</td>
+                      <td>1</td>
+                      <td>Blocker</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <table class="aui">
+                  <thead>
+                    <tr>
+                      <th id="name">Name</th>
+                      <th id="type">Type</th>
+                      <th id="order">Order</th>
+                      <th id="action">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td headers="name">Default</td>
+                      <td headers="type">Internal Directory</td>
+                      <td class="order" headers="order">
+                        <ul class="menu">
+                          <li>
+                            <a class="down" href="#">Down</a>
+                          </li>
+                        </ul>
+                      </td>
+                      <td class="action" headers="action">
+                        <ul class="menu">
+                          <li>
+                            <a href="#">An Action</a>
+                          </li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td headers="name">Corporate LDAP</td>
+                      <td headers="type">Microsoft Active Directory</td>
+                      <td class="order" headers="order">
+                        <ul class="menu">
+                          <li>
+                            <a class="up" href="#">Up</a>
+                          </li>
+                          <li>
+                            <a class="down" href="#">Down</a>
+                          </li>
+                        </ul>
+                      </td>
+                      <td class="action" headers="action">
+                        <ul class="menu">
+                          <li>
+                            <a href="#">An Action</a>
+                          </li>
+                          <li>
+                            <a href="#">Another Action</a>
+                          </li>
+                        </ul>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" role="contentinfo">
+        <section class="footer-body">
+          <ul>
+            <li>I ♥ AUI</li>
+          </ul>
+          <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+        </section>
+      </footer>
+    </div>
+  </body>
+
+</html>

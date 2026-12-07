@@ -1,60 +1,131 @@
----
-layout: components
-title: Expander
----
+<!DOCTYPE html>
+<html>
 
-<section class="aui-page-panel-content">
-  <h2>Summary</h2>
-  <p>
-  Use this when you need to show users one or more small snippets of a larger
-  body of text in order to keep the user interface lightweight and scannable.
-  This pattern includes both revealing the rest of the text on the same screen,
-  and linking to another screen for the full text.
-  </p>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <title>Expander</title>
 
-  <h3>Example</h3>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
 
-  <div class="aui-flatpack-example">
-    <h3>Regular expander</h3>
+    <!--  AUI Core -->
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
 
-    <div id="expander-with-replace-text-content" class="aui-expander-content">
-      What happens when you add a shiny new browser to a stack of already-disagreeing
-      citizens? You’ll inevitably find some bugs. This is the story of how we found
-      a rendering quirk and how the Atlassian frontend team found and refined the
-      fix. The problem The Atlassian User Interface (AUI) library has just finished
-      an IE10 sprint to get our library prepped and ready for the newest member
-      of the browser family. While IE10 seems generally quite good, we found a couple
-      of problems due to IE10 dropping conditional comments; plus some undesirable
-      behaviours.
+    <!-- AUI Experimental components -->
+    <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
+
+    <!-- AUI Datepicker and Soy templates -->
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
+
+    <style>
+    .aui-flatpack-example {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        margin: 10px 0 20px 0;
+        padding: 20px;
+    }
+    </style>
+  </head>
+
+  <body class="aui-page-fixed">
+    <div id="page">
+      <header id="header" role="banner">
+        <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+          <div class="aui-header-inner">
+            <div class="aui-header-primary">
+              <h1 id="logo" class="aui-header-logo aui-header-logo-aui">
+                <a href="/"><span class="aui-header-logo-device">AUI</span></a>
+              </h1>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <section id="content" role="main">
+        <header class="aui-page-header">
+          <div class="aui-page-header-inner">
+            <div class="aui-page-header-main">
+              <h1>Expander</h1>
+            </div>
+          </div>
+        </header>
+        <div class="aui-page-panel">
+          <div class="aui-page-panel-inner">
+            <section class="aui-page-panel-content">
+              <h2>Summary</h2>
+              <p>
+              Use this when you need to show users one or more small snippets of a larger
+              body of text in order to keep the user interface lightweight and scannable.
+              This pattern includes both revealing the rest of the text on the same screen,
+              and linking to another screen for the full text.
+              </p>
+
+              <h3>Example</h3>
+
+              <div class="aui-flatpack-example">
+                <h3>Regular expander</h3>
+
+                <div id="expander-with-replace-text-content" class="aui-expander-content">
+                  What happens when you add a shiny new browser to a stack of already-disagreeing
+                  citizens? You’ll inevitably find some bugs. This is the story of how we found
+                  a rendering quirk and how the Atlassian frontend team found and refined the
+                  fix. The problem The Atlassian User Interface (AUI) library has just finished
+                  an IE10 sprint to get our library prepped and ready for the newest member
+                  of the browser family. While IE10 seems generally quite good, we found a couple
+                  of problems due to IE10 dropping conditional comments; plus some undesirable
+                  behaviours.
+                </div>
+                <a id="replace-text-trigger" data-replace-text="Read less" class="aui-expander-trigger"
+                    aria-controls="expander-with-replace-text-content">Read more</a>
+              </div>
+
+              <h4>Reveal text</h4>
+
+              <div class="aui-flatpack-example">
+                <div id="container">
+                  <div id="reveal-text-content" class="aui-expander-content">
+                    What happens when you add a shiny new browser to a stack of already-disagreeing
+                    citizens? You’ll inevitably find some bugs. This is the story of how we found
+                    a rendering quirk and how the Atlassian frontend team found and refined the
+                    fix. The problem The Atlassian User Interface (AUI) library has just finished
+                    an IE10 sprint to get our library prepped and ready for the newest member
+                    of the browser family. While IE10 seems generally quite good, we found a couple
+                    of problems due to IE10 dropping conditional comments; plus some undesirable
+                    behaviours.
+                    <a id="reveal-text-trigger" data-replace-text="Show less" data-replace-selector=".reveal-text-trigger-text"
+                        class="aui-expander-trigger aui-expander-reveal-text" aria-controls="reveal-text-content">
+                        <span class="reveal-text-trigger-text">Show more</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <style>
+              #reveal-text-content {
+                min-height: 1.5em;
+              }
+            </style>
+
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" role="contentinfo">
+        <section class="footer-body">
+          <ul>
+            <li>I ♥ AUI</li>
+          </ul>
+          <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+        </section>
+      </footer>
     </div>
-    <a id="replace-text-trigger" data-replace-text="Read less" class="aui-expander-trigger"
-        aria-controls="expander-with-replace-text-content">Read more</a>
-  </div>
+  </body>
 
-  <h4>Reveal text</h4>
-
-  <div class="aui-flatpack-example">
-    <div id="container">
-      <div id="reveal-text-content" class="aui-expander-content">
-        What happens when you add a shiny new browser to a stack of already-disagreeing
-        citizens? You’ll inevitably find some bugs. This is the story of how we found
-        a rendering quirk and how the Atlassian frontend team found and refined the
-        fix. The problem The Atlassian User Interface (AUI) library has just finished
-        an IE10 sprint to get our library prepped and ready for the newest member
-        of the browser family. While IE10 seems generally quite good, we found a couple
-        of problems due to IE10 dropping conditional comments; plus some undesirable
-        behaviours.
-        <a id="reveal-text-trigger" data-replace-text="Show less" data-replace-selector=".reveal-text-trigger-text"
-            class="aui-expander-trigger aui-expander-reveal-text" aria-controls="reveal-text-content">
-            <span class="reveal-text-trigger-text">Show more</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-  #reveal-text-content {
-    min-height: 1.5em;
-  }
-</style>
+</html>

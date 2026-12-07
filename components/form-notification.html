@@ -1,48 +1,119 @@
----
-layout: components
-title: Form notifications
----
+<!DOCTYPE html>
+<html>
 
-<section class="aui-page-panel-content">
-  <h2>Summary</h2>
-  <p>
-    Form validation is used to provide an interface for validating form fields,
-    and displaying feedback on problems.
-  </p>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <title>Form notifications</title>
 
-  <h3>Example</h3>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
 
-  <div class="aui-flatpack-example">
-    <h4>Info fields</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-info-message">Input with an info notification</label>
-        <input id="demo-info-message" class="text" type="text"
-            data-aui-notification-field data-aui-notification-info="Choose a username at least 6 characters long">
-      </div>
-    </form>
-  </div>
+    <!--  AUI Core -->
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
 
-  <div class="aui-flatpack-example">
-    <h4>Error messages</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-info-message">Input with an error notification</label>
-        <input id="demo-info-message" class="text" type="text" data-aui-notification-field
-            data-aui-notification-error="There is a problem with this field">
-      </div>
-    </form>
-  </div>
+    <!-- AUI Experimental components -->
+    <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
 
-  <div class="aui-flatpack-example">
-    <h4>Stacked messages</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-info-message">Input with multiple error notifications</label>
-        <input id="demo-info-message" class="text" type="text" data-aui-notification-field
-            data-aui-notification-error='["This field has a problem", "In fact, it has two problems"]'>
-      </div>
-    </form>
-  </div>
+    <!-- AUI Datepicker and Soy templates -->
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
 
-</section>
+    <style>
+    .aui-flatpack-example {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        margin: 10px 0 20px 0;
+        padding: 20px;
+    }
+    </style>
+  </head>
+
+  <body class="aui-page-fixed">
+    <div id="page">
+      <header id="header" role="banner">
+        <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+          <div class="aui-header-inner">
+            <div class="aui-header-primary">
+              <h1 id="logo" class="aui-header-logo aui-header-logo-aui">
+                <a href="/"><span class="aui-header-logo-device">AUI</span></a>
+              </h1>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <section id="content" role="main">
+        <header class="aui-page-header">
+          <div class="aui-page-header-inner">
+            <div class="aui-page-header-main">
+              <h1>Form notifications</h1>
+            </div>
+          </div>
+        </header>
+        <div class="aui-page-panel">
+          <div class="aui-page-panel-inner">
+            <section class="aui-page-panel-content">
+              <h2>Summary</h2>
+              <p>
+                Form validation is used to provide an interface for validating form fields,
+                and displaying feedback on problems.
+              </p>
+
+              <h3>Example</h3>
+
+              <div class="aui-flatpack-example">
+                <h4>Info fields</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-info-message">Input with an info notification</label>
+                    <input id="demo-info-message" class="text" type="text"
+                        data-aui-notification-field data-aui-notification-info="Choose a username at least 6 characters long">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Error messages</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-info-message">Input with an error notification</label>
+                    <input id="demo-info-message" class="text" type="text" data-aui-notification-field
+                        data-aui-notification-error="There is a problem with this field">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Stacked messages</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-info-message">Input with multiple error notifications</label>
+                    <input id="demo-info-message" class="text" type="text" data-aui-notification-field
+                        data-aui-notification-error='["This field has a problem", "In fact, it has two problems"]'>
+                  </div>
+                </form>
+              </div>
+
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" role="contentinfo">
+        <section class="footer-body">
+          <ul>
+            <li>I ♥ AUI</li>
+          </ul>
+          <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+        </section>
+      </footer>
+    </div>
+  </body>
+
+</html>

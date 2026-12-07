@@ -1,77 +1,148 @@
----
-layout: components
-title: Inline Dialog
----
+<!DOCTYPE html>
+<html>
 
-<section class="aui-page-panel-content">
-  <h2>Summary</h2>
-  <p>
-    A container for secondary content/controls to be displayed on user request.
-    Consider this component as displayed in context to the triggering control
-    with the dialog overlaying the page content.
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <title>Inline Dialog</title>
 
-    An inline dialog should be preferred over a modal dialog when a connection
-    between the action has a clear benefit versus having a lower user focus.
-  </p>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
 
-  <h3>Example</h3>
+    <!--  AUI Core -->
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
 
-  <div class="aui-flatpack-example">
-      <a data-aui-trigger aria-controls="more-details" href="#more-details" >
-        Inline dialog trigger
-      </a>
+    <!-- AUI Experimental components -->
+    <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
 
-      <aui-inline-dialog id="more-details">
-        <p>Lorem ipsum.</p>
-      </aui-inline-dialog>
-  </div>
+    <!-- AUI Datepicker and Soy templates -->
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
 
-  <div class="aui-flatpack-example">
-    <a data-aui-trigger aria-controls="start-open" href="#start-open" >
-      This inline dialog starts open
-    </a>
+    <style>
+    .aui-flatpack-example {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        margin: 10px 0 20px 0;
+        padding: 20px;
+    }
+    </style>
+  </head>
 
-    <aui-inline-dialog id="start-open" open>
-      <p>Lorem ipsum.</p>
-      <a class="aui-button aui-button-link">Close</a>
-    </aui-inline-dialog>
-    <script>
-      AJS.$(function() {
-        var inlineDialog = document.getElementById('start-open');
-        inlineDialog.persistent = true;
-        inlineDialog.querySelector('.aui-button').addEventListener('click', function(e) {
-          inlineDialog.open = false;
-        });
-      });
-    </script>
-  </div>
+  <body class="aui-page-fixed">
+    <div id="page">
+      <header id="header" role="banner">
+        <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+          <div class="aui-header-inner">
+            <div class="aui-header-primary">
+              <h1 id="logo" class="aui-header-logo aui-header-logo-aui">
+                <a href="/"><span class="aui-header-logo-device">AUI</span></a>
+              </h1>
+            </div>
+          </div>
+        </nav>
+      </header>
 
-  <div class="aui-flatpack-example">
-    <a data-aui-trigger aria-controls="show-on-hover" href="#show-on-hover" >
-      Hover to show contents
-    </a>
+      <section id="content" role="main">
+        <header class="aui-page-header">
+          <div class="aui-page-header-inner">
+            <div class="aui-page-header-main">
+              <h1>Inline Dialog</h1>
+            </div>
+          </div>
+        </header>
+        <div class="aui-page-panel">
+          <div class="aui-page-panel-inner">
+            <section class="aui-page-panel-content">
+              <h2>Summary</h2>
+              <p>
+                A container for secondary content/controls to be displayed on user request.
+                Consider this component as displayed in context to the triggering control
+                with the dialog overlaying the page content.
 
-    <aui-inline-dialog id="show-on-hover" responds-to="hover">
-      <p>Lorem ipsum.</p>
-    </aui-inline-dialog>
-  </div>
+                An inline dialog should be preferred over a modal dialog when a connection
+                between the action has a clear benefit versus having a lower user focus.
+              </p>
 
-  <div class="aui-flatpack-example">
-    <a data-aui-trigger aria-controls="stays-open" href="#stays-open" >
-      This inline dialog stays open
-    </a>
+              <h3>Example</h3>
 
-    <aui-inline-dialog id="stays-open" persistent>
-      <p>Lorem ipsum.</p>
-      <a class="aui-button aui-button-link">Close</a>
-    </aui-inline-dialog>
-    <script>
-      AJS.$(function() {
-        var inlineDialog2 = document.getElementById('stays-open');
-        inlineDialog2.querySelector('.aui-button').addEventListener('click', function(e) {
-          inlineDialog2.open = false;
-        });
-      });
-    </script>
-  </div>
-</section>
+              <div class="aui-flatpack-example">
+                  <a data-aui-trigger aria-controls="more-details" href="#more-details" >
+                    Inline dialog trigger
+                  </a>
+
+                  <aui-inline-dialog id="more-details">
+                    <p>Lorem ipsum.</p>
+                  </aui-inline-dialog>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <a data-aui-trigger aria-controls="start-open" href="#start-open" >
+                  This inline dialog starts open
+                </a>
+
+                <aui-inline-dialog id="start-open" open>
+                  <p>Lorem ipsum.</p>
+                  <a class="aui-button aui-button-link">Close</a>
+                </aui-inline-dialog>
+                <script>
+                  AJS.$(function() {
+                    var inlineDialog = document.getElementById('start-open');
+                    inlineDialog.persistent = true;
+                    inlineDialog.querySelector('.aui-button').addEventListener('click', function(e) {
+                      inlineDialog.open = false;
+                    });
+                  });
+                </script>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <a data-aui-trigger aria-controls="show-on-hover" href="#show-on-hover" >
+                  Hover to show contents
+                </a>
+
+                <aui-inline-dialog id="show-on-hover" responds-to="hover">
+                  <p>Lorem ipsum.</p>
+                </aui-inline-dialog>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <a data-aui-trigger aria-controls="stays-open" href="#stays-open" >
+                  This inline dialog stays open
+                </a>
+
+                <aui-inline-dialog id="stays-open" persistent>
+                  <p>Lorem ipsum.</p>
+                  <a class="aui-button aui-button-link">Close</a>
+                </aui-inline-dialog>
+                <script>
+                  AJS.$(function() {
+                    var inlineDialog2 = document.getElementById('stays-open');
+                    inlineDialog2.querySelector('.aui-button').addEventListener('click', function(e) {
+                      inlineDialog2.open = false;
+                    });
+                  });
+                </script>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" role="contentinfo">
+        <section class="footer-body">
+          <ul>
+            <li>I ♥ AUI</li>
+          </ul>
+          <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+        </section>
+      </footer>
+    </div>
+  </body>
+
+</html>

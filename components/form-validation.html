@@ -1,188 +1,259 @@
----
-layout: components
-title: Form validation
----
+<!DOCTYPE html>
+<html>
 
-<section class="aui-page-panel-content">
-  <h2>Summary</h2>
-  <p>
-    Form validation is used to provide an interface for validating form fields,
-    and displaying feedback on problems.
-  </p>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <title>Form validation</title>
 
-  <h3>Example</h3>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
 
-  <div class="aui-flatpack-example">
-    <h4>Field length validation</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-message-length">Input with minlength validation</label>
-        <input id="demo-message-length" class="text" type="text"
-            data-aui-validation-field minlength="5">
-      </div>
-      <div class="field-group">
-        <label for="demo-message-length2">Input with maxlength validation</label>
-        <input id="demo-message-length2" class="text" type="text"
-            data-aui-validation-field maxlength="5">
-      </div>
-    </form>
-  </div>
+    <!--  AUI Core -->
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
 
-  <div class="aui-flatpack-example">
-    <h4>matchingfield validation</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-message-main">Enter text</label>
-        <input id="demo-message-main" class="text" type="text">
-      </div>
-      <div class="field-group">
-        <label for="demo-message-copy">Enter text again</label>
-        <input id="demo-message-copy" class="text" type="text"
-            data-aui-validation-field data-aui-validation-matchingfield="demo-message-main">
-      </div>
-    </form>
-  </div>
+    <!-- AUI Experimental components -->
+    <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
 
-  <div class="aui-flatpack-example">
-    <h4>Field doesnotcontain validation</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-message-doesnotcontain">Input with doesnotcontain validation</label>
-        <input id="demo-message-doesnotcontain" class="text" type="text"
-            data-aui-validation-field data-aui-validation-doesnotcontain="abc">
-      </div>
-    </form>
-  </div>
+    <!-- AUI Datepicker and Soy templates -->
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
 
-  <div class="aui-flatpack-example">
-    <h4>Field regex validation</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-message-pattern">Input with regex pattern validation</label>
-        <input id="demo-message-pattern" class="text" type="text"
-            data-aui-validation-field data-aui-validation-pattern="[0-9a-f]*">
-      </div>
-    </form>
-  </div>
+    <style>
+    .aui-flatpack-example {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        margin: 10px 0 20px 0;
+        padding: 20px;
+    }
+    </style>
+  </head>
 
-  <div class="aui-flatpack-example">
-    <h4>Required field</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-message-required">Required input</label>
-        <input id="demo-message-required" class="text" type="text"
-            data-aui-validation-field required>
-      </div>
-    </form>
-  </div>
-
-  <div class="aui-flatpack-example">
-    <h4>Field numeric value validation</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-message-min">Input with min validation</label>
-        <input id="demo-message-min" class="text" type="number"
-            data-aui-validation-field min="5">
-      </div>
-      <div class="field-group">
-        <label for="demo-message-minmax">Input with min and validation</label>
-        <input id="demo-message-minmax" class="text" type="number"
-            data-aui-validation-field min="1" max="5">
-      </div>
-    </form>
-  </div>
-
-  <div class="aui-flatpack-example">
-    <h4>Date format validation</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-message-dateformat">Date</label>
-        <input id="demo-message-dateformat" class="text" type="text"
-            data-aui-validation-field data-aui-validation-dateformat="Y/m-d">
-      </div>
-    </form>
-  </div>
-
-  <div class="aui-flatpack-example">
-    <h4>Checkbox checked validations</h4>
-    <p>
-      <form class="aui">
-        <fieldset class="group" data-aui-validation-field
-            data-aui-validation-minchecked="1" data-aui-validation-maxchecked="2">
-          <legend><span>Description of the set of checkboxes</span></legend>
-          <div class="checkbox">
-            <input class="checkbox" type="checkbox" name="checkBoxOne" id="checkBoxOne">
-            <label for="checkBoxOne">Receive email</label>
+  <body class="aui-page-fixed">
+    <div id="page">
+      <header id="header" role="banner">
+        <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+          <div class="aui-header-inner">
+            <div class="aui-header-primary">
+              <h1 id="logo" class="aui-header-logo aui-header-logo-aui">
+                <a href="/"><span class="aui-header-logo-device">AUI</span></a>
+              </h1>
+            </div>
           </div>
-          <div class="checkbox">
-            <input class="checkbox" type="checkbox" name="checkBoxTwo" id="checkBoxTwo">
-            <label for="checkBoxTwo">Receive push notification</label>
+        </nav>
+      </header>
+
+      <section id="content" role="main">
+        <header class="aui-page-header">
+          <div class="aui-page-header-inner">
+            <div class="aui-page-header-main">
+              <h1>Form validation</h1>
+            </div>
           </div>
-          <div class="checkbox">
-            <input class="checkbox" type="checkbox" name="checkBoxThree" id="checkBoxThree">
-            <label for="checkBoxThree">Receive in-app notification</label>
+        </header>
+        <div class="aui-page-panel">
+          <div class="aui-page-panel-inner">
+            <section class="aui-page-panel-content">
+              <h2>Summary</h2>
+              <p>
+                Form validation is used to provide an interface for validating form fields,
+                and displaying feedback on problems.
+              </p>
+
+              <h3>Example</h3>
+
+              <div class="aui-flatpack-example">
+                <h4>Field length validation</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-message-length">Input with minlength validation</label>
+                    <input id="demo-message-length" class="text" type="text"
+                        data-aui-validation-field minlength="5">
+                  </div>
+                  <div class="field-group">
+                    <label for="demo-message-length2">Input with maxlength validation</label>
+                    <input id="demo-message-length2" class="text" type="text"
+                        data-aui-validation-field maxlength="5">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>matchingfield validation</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-message-main">Enter text</label>
+                    <input id="demo-message-main" class="text" type="text">
+                  </div>
+                  <div class="field-group">
+                    <label for="demo-message-copy">Enter text again</label>
+                    <input id="demo-message-copy" class="text" type="text"
+                        data-aui-validation-field data-aui-validation-matchingfield="demo-message-main">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Field doesnotcontain validation</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-message-doesnotcontain">Input with doesnotcontain validation</label>
+                    <input id="demo-message-doesnotcontain" class="text" type="text"
+                        data-aui-validation-field data-aui-validation-doesnotcontain="abc">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Field regex validation</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-message-pattern">Input with regex pattern validation</label>
+                    <input id="demo-message-pattern" class="text" type="text"
+                        data-aui-validation-field data-aui-validation-pattern="[0-9a-f]*">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Required field</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-message-required">Required input</label>
+                    <input id="demo-message-required" class="text" type="text"
+                        data-aui-validation-field required>
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Field numeric value validation</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-message-min">Input with min validation</label>
+                    <input id="demo-message-min" class="text" type="number"
+                        data-aui-validation-field min="5">
+                  </div>
+                  <div class="field-group">
+                    <label for="demo-message-minmax">Input with min and validation</label>
+                    <input id="demo-message-minmax" class="text" type="number"
+                        data-aui-validation-field min="1" max="5">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Date format validation</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-message-dateformat">Date</label>
+                    <input id="demo-message-dateformat" class="text" type="text"
+                        data-aui-validation-field data-aui-validation-dateformat="Y/m-d">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Checkbox checked validations</h4>
+                <p>
+                  <form class="aui">
+                    <fieldset class="group" data-aui-validation-field
+                        data-aui-validation-minchecked="1" data-aui-validation-maxchecked="2">
+                      <legend><span>Description of the set of checkboxes</span></legend>
+                      <div class="checkbox">
+                        <input class="checkbox" type="checkbox" name="checkBoxOne" id="checkBoxOne">
+                        <label for="checkBoxOne">Receive email</label>
+                      </div>
+                      <div class="checkbox">
+                        <input class="checkbox" type="checkbox" name="checkBoxTwo" id="checkBoxTwo">
+                        <label for="checkBoxTwo">Receive push notification</label>
+                      </div>
+                      <div class="checkbox">
+                        <input class="checkbox" type="checkbox" name="checkBoxThree" id="checkBoxThree">
+                        <label for="checkBoxThree">Receive in-app notification</label>
+                      </div>
+                    </fieldset>
+                  </form>
+                </p>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Custom validation messages</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <label for="demo-message-custom">Text</label>
+                    <input id="demo-message-custom" class="text" type="text"
+                        data-aui-validation-field
+                        data-aui-validation-pattern="http://www\..+\.com"
+                        data-aui-validation-pattern-msg="{0} is not a valid URL">
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Intercept form submission</h4>
+                <form class="aui" id="valid-submit-form">
+                  <div class="field-group">
+                    <input id="input-one" class="text" type="text"
+                        data-aui-validation-field data-aui-validation-required="required">
+                  </div>
+                  <div class="field-group">
+                    <input id="input-two" class="text" type="number"
+                        data-aui-validation-field data-aui-validation-max="10">
+                  </div>
+                  <div class="field-group">
+                    <button class="aui-button" type="submit">Submit</button>
+                  </div>
+                </form>
+
+                <script>
+                  AJS.$('#valid-submit-form').on('aui-valid-submit', function(event) {
+                    alert('Data saved');
+                    event.preventDefault();
+                  });
+                </script>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Plugin validators</h4>
+                <script>
+                  // Register a plugin validator that ensures an input field must start with
+                  // a certain sequence of characters.
+                  AJS.formValidation.register(['startswith'], function(field) {
+                    if (field.el.value.indexOf(field.args('startswith')) !== 0) {
+                      field.invalidate(AJS.format('Input must start with {0}', field.args('startswith')));
+                    } else {
+                      field.validate();
+                    }
+                  });
+                </script>
+                <form class="aui">
+                  <div class="field-group">
+                    <input class="text" type="text"
+                        data-aui-validation-field data-aui-validation-startswith="foo">
+                  </div>
+                </form>
+              </div>
+
+            </section>
+
           </div>
-        </fieldset>
-      </form>
-    </p>
-  </div>
+        </div>
+      </section>
 
-  <div class="aui-flatpack-example">
-    <h4>Custom validation messages</h4>
-    <form class="aui">
-      <div class="field-group">
-        <label for="demo-message-custom">Text</label>
-        <input id="demo-message-custom" class="text" type="text"
-            data-aui-validation-field
-            data-aui-validation-pattern="http://www\..+\.com"
-            data-aui-validation-pattern-msg="{0} is not a valid URL">
-      </div>
-    </form>
-  </div>
+      <footer id="footer" role="contentinfo">
+        <section class="footer-body">
+          <ul>
+            <li>I ♥ AUI</li>
+          </ul>
+          <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+        </section>
+      </footer>
+    </div>
+  </body>
 
-  <div class="aui-flatpack-example">
-    <h4>Intercept form submission</h4>
-    <form class="aui" id="valid-submit-form">
-      <div class="field-group">
-        <input id="input-one" class="text" type="text"
-            data-aui-validation-field data-aui-validation-required="required">
-      </div>
-      <div class="field-group">
-        <input id="input-two" class="text" type="number"
-            data-aui-validation-field data-aui-validation-max="10">
-      </div>
-      <div class="field-group">
-        <button class="aui-button" type="submit">Submit</button>
-      </div>
-    </form>
-
-    <script>
-      AJS.$('#valid-submit-form').on('aui-valid-submit', function(event) {
-        alert('Data saved');
-        event.preventDefault();
-      });
-    </script>
-  </div>
-
-  <div class="aui-flatpack-example">
-    <h4>Plugin validators</h4>
-    <script>
-      // Register a plugin validator that ensures an input field must start with
-      // a certain sequence of characters.
-      AJS.formValidation.register(['startswith'], function(field) {
-        if (field.el.value.indexOf(field.args('startswith')) !== 0) {
-          field.invalidate(AJS.format('Input must start with {0}', field.args('startswith')));
-        } else {
-          field.validate();
-        }
-      });
-    </script>
-    <form class="aui">
-      <div class="field-group">
-        <input class="text" type="text"
-            data-aui-validation-field data-aui-validation-startswith="foo">
-      </div>
-    </form>
-  </div>
-
-</section>
+</html>

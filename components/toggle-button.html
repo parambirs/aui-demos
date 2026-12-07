@@ -1,84 +1,155 @@
----
-layout: components
-title: Toggle Button
----
+<!DOCTYPE html>
+<html>
 
-<section class="aui-page-panel-content">
-  <h2>Summary</h2>
-  <p>
-    A toggle button provides a quick way to see whether a given option is enabled
-    or disabled and to toggle between these states. Place a toggle button to the
-    right of a label, in a table, or below a section describing what is enabled
-    or disabled.<br>
-    A toggle button should be used if the main intent is to make a binary choice,
-    such as turning something on or off, and the choice is not part of a form.
-  </p>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <title>Toggle Button</title>
 
-  <h3>Example</h3>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
 
-  <div class="aui-flatpack-example">
-    <form class="aui">
-      <div class="field-group">
-        <aui-label for="gzip-compression">Use gzip compression</aui-label>
-        <aui-toggle id="gzip-compression" label="Use gzip compression"></aui-toggle>
-      </div>
-      <div class="field-group">
-        <aui-label for="outgoing-email">Send outgoing email</aui-label>
-        <aui-toggle id="outgoing-email" label="Send outgoing email" checked
-            tooltip-on="Enabled" tooltip-off="Disabled"></aui-toggle>
-      </div>
-      <div class="field-group">
-        <aui-label for="email-visibility">User email visibility</aui-label>
-        <aui-toggle id="email-visibility" label="User email visibility" disabled
-            tooltip-on="Public" tooltip-off="Hidden"></aui-toggle>
-      </div>
-      <div class="field-group">
-        <aui-label for="email-confirm">Email confirmation</aui-label>
-        <aui-toggle id="email-confirm" label="Email confirmation" checked disabled
-            tooltip-on="Email confirmation is currently enabled. You need to have admin permission to turn it off.">
-        </aui-toggle>
-      </div>
-    </form>
-  </div>
+    <!--  AUI Core -->
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
 
-  <div class="aui-flatpack-example">
-    <h4>Async button</h4>
-    <form class="aui">
-      <div class="field-group">
-        <aui-label for="wifi-toggle">WiFi</aui-label>
-        <aui-toggle id="wifi-toggle" label="Wifi toggle"></aui-toggle>
-      </div>
-    </form>
-  </div>
+    <!-- AUI Experimental components -->
+    <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
 
-  <script>
-    var toggle = document.getElementById('wifi-toggle');
-    toggle.addEventListener('change', function(e) {
-      var isChecked = toggle.checked;  // new value of toggle
-      toggle.busy = true;
-      $.post('set/my/variable', { value: isChecked })
-        .done(function() {
-          console.log('success');
-        })
-        .fail(function() {
-          toggle.checked = !isChecked;
-          console.error('display an error message');
-        })
-        .always(function() {
-          toggle.busy = false;
-        });
-    });
+    <!-- AUI Datepicker and Soy templates -->
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
 
-    // create fake server response
-    var url = "set/my/variable";
-    var server = sinon.fakeServer.create();
-    server.autoRespond = true;
-    server.autoRespondAfter = 2000;
+    <style>
+    .aui-flatpack-example {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        margin: 10px 0 20px 0;
+        padding: 20px;
+    }
+    </style>
+  </head>
 
-    server.respondWith('POST', url, [
-      200,
-      { 'Content-Type': 'application/json' },
-      ''
-    ]);
-  </script>
-</section>
+  <body class="aui-page-fixed">
+    <div id="page">
+      <header id="header" role="banner">
+        <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+          <div class="aui-header-inner">
+            <div class="aui-header-primary">
+              <h1 id="logo" class="aui-header-logo aui-header-logo-aui">
+                <a href="/"><span class="aui-header-logo-device">AUI</span></a>
+              </h1>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <section id="content" role="main">
+        <header class="aui-page-header">
+          <div class="aui-page-header-inner">
+            <div class="aui-page-header-main">
+              <h1>Toggle Button</h1>
+            </div>
+          </div>
+        </header>
+        <div class="aui-page-panel">
+          <div class="aui-page-panel-inner">
+            <section class="aui-page-panel-content">
+              <h2>Summary</h2>
+              <p>
+                A toggle button provides a quick way to see whether a given option is enabled
+                or disabled and to toggle between these states. Place a toggle button to the
+                right of a label, in a table, or below a section describing what is enabled
+                or disabled.<br>
+                A toggle button should be used if the main intent is to make a binary choice,
+                such as turning something on or off, and the choice is not part of a form.
+              </p>
+
+              <h3>Example</h3>
+
+              <div class="aui-flatpack-example">
+                <form class="aui">
+                  <div class="field-group">
+                    <aui-label for="gzip-compression">Use gzip compression</aui-label>
+                    <aui-toggle id="gzip-compression" label="Use gzip compression"></aui-toggle>
+                  </div>
+                  <div class="field-group">
+                    <aui-label for="outgoing-email">Send outgoing email</aui-label>
+                    <aui-toggle id="outgoing-email" label="Send outgoing email" checked
+                        tooltip-on="Enabled" tooltip-off="Disabled"></aui-toggle>
+                  </div>
+                  <div class="field-group">
+                    <aui-label for="email-visibility">User email visibility</aui-label>
+                    <aui-toggle id="email-visibility" label="User email visibility" disabled
+                        tooltip-on="Public" tooltip-off="Hidden"></aui-toggle>
+                  </div>
+                  <div class="field-group">
+                    <aui-label for="email-confirm">Email confirmation</aui-label>
+                    <aui-toggle id="email-confirm" label="Email confirmation" checked disabled
+                        tooltip-on="Email confirmation is currently enabled. You need to have admin permission to turn it off.">
+                    </aui-toggle>
+                  </div>
+                </form>
+              </div>
+
+              <div class="aui-flatpack-example">
+                <h4>Async button</h4>
+                <form class="aui">
+                  <div class="field-group">
+                    <aui-label for="wifi-toggle">WiFi</aui-label>
+                    <aui-toggle id="wifi-toggle" label="Wifi toggle"></aui-toggle>
+                  </div>
+                </form>
+              </div>
+
+              <script>
+                var toggle = document.getElementById('wifi-toggle');
+                toggle.addEventListener('change', function(e) {
+                  var isChecked = toggle.checked;  // new value of toggle
+                  toggle.busy = true;
+                  $.post('set/my/variable', { value: isChecked })
+                    .done(function() {
+                      console.log('success');
+                    })
+                    .fail(function() {
+                      toggle.checked = !isChecked;
+                      console.error('display an error message');
+                    })
+                    .always(function() {
+                      toggle.busy = false;
+                    });
+                });
+
+                // create fake server response
+                var url = "set/my/variable";
+                var server = sinon.fakeServer.create();
+                server.autoRespond = true;
+                server.autoRespondAfter = 2000;
+
+                server.respondWith('POST', url, [
+                  200,
+                  { 'Content-Type': 'application/json' },
+                  ''
+                ]);
+              </script>
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" role="contentinfo">
+        <section class="footer-body">
+          <ul>
+            <li>I ♥ AUI</li>
+          </ul>
+          <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+        </section>
+      </footer>
+    </div>
+  </body>
+
+</html>

@@ -1,130 +1,201 @@
----
-layout: components
-title: Tabs
----
+<!DOCTYPE html>
+<html>
 
-<section class="aui-page-panel-content">
-  <h2>Summary</h2>
-  <p>
-    An optional component providing spin.js, a highly customisable javascript
-    spinner. Note that this is a separate component from the simple wait icon
-    included in AUI icons.
-  </p>
+  <head>
+      <meta charset="utf-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+      <title>Tabs</title>
 
-  <h3>Example</h3>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
 
-  <div class="aui-flatpack-example">
-    <div class="aui-tabs horizontal-tabs" id="tabs-example1" role="application">
-      <ul class="tabs-menu" role="tablist">
-        <li class="menu-item active-tab" role="presentation">
-          <a href="#tabs-example-first" id="aui-uid-0" role="tab" aria-selected="true">Designers</a>
-        </li>
-        <li class="menu-item" role="presentation">
-          <a href="#tabs-example-second" id="aui-uid-1" role="tab" aria-selected="false">Developers</a>
-        </li>
-        <li class="menu-item" role="presentation">
-          <a href="#tabs-example-third" id="aui-uid-2" role="tab" aria-selected="false">PMs</a>
-        </li>
-      </ul>
-      <div class="tabs-pane active-pane" id="tabs-example-first" role="tabpanel" aria-hidden="false" aria-labelledby="aui-uid-0">
-        <h3>Designers</h3>
-        <table class="aui">
-          <thead>
-              <tr>
-                  <th id="basic-number">#</th>
-                  <th id="basic-fname">First name</th>
-                  <th id="basic-lname">Last name</th>
-                  <th id="basic-username">Username</th>
-              </tr>
-          </thead>
-          <tbody>
-              <tr>
-                  <td headers="basic-number">1</td>
-                  <td headers="basic-fname">Matt</td>
-                  <td headers="basic-lname">Bond</td>
-                  <td headers="basic-username">mbond</td>
-              </tr>
-              <tr>
-                  <td headers="basic-number">2</td>
-                  <td headers="basic-fname">Ross</td>
-                  <td headers="basic-lname">Chaldecott</td>
-                  <td headers="basic-username">rchaldecott</td>
-              </tr>
-              <tr>
-                  <td headers="basic-number">3</td>
-                  <td headers="basic-fname">Henry</td>
-                  <td headers="basic-lname">Tapia</td>
-                  <td headers="basic-username">htapia</td>
-              </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="tabs-pane" id="tabs-example-second" role="tabpanel" aria-hidden="true" aria-labelledby="aui-uid-1">
-            <h3>Developers</h3>
-            <table class="aui">
-                <thead>
-                    <tr>
-                        <th id="basic-number">#</th>
-                        <th id="basic-fname">First name</th>
-                        <th id="basic-lname">Last name</th>
-                        <th id="basic-username">Username</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td headers="basic-number">4</td>
-                        <td headers="basic-fname">Seb</td>
-                        <td headers="basic-lname">Ruiz</td>
-                        <td headers="basic-username">sruiz</td>
-                    </tr>
-                    <tr>
-                        <td headers="basic-number">7</td>
-                        <td headers="basic-fname">Sean</td>
-                        <td headers="basic-lname">Curtis</td>
-                        <td headers="basic-username">scurtis</td>
-                    </tr>
-                    <tr>
-                        <td headers="basic-number">8</td>
-                        <td headers="basic-fname">Matthew</td>
-                        <td headers="basic-lname">Watson</td>
-                        <td headers="basic-username">mwatson</td>
-                    </tr>
-                </tbody>
-            </table>
+      <!--  AUI Core -->
+      <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+      <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+      <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
+
+      <!-- AUI Experimental components -->
+      <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+      <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+      <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
+
+      <!-- AUI Datepicker and Soy templates -->
+      <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+      <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
+
+      <style>
+      .aui-flatpack-example {
+          border: 1px solid #ccc;
+          border-radius: 3px;
+          margin: 10px 0 20px 0;
+          padding: 20px;
+      }
+      </style>
+    </head>
+
+  <body class="aui-page-fixed">
+    <div id="page">
+      <header id="header" role="banner">
+          <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+            <div class="aui-header-inner">
+              <div class="aui-header-primary">
+                <h1 id="logo" class="aui-header-logo aui-header-logo-aui">
+                  <a href="/"><span class="aui-header-logo-device">AUI</span></a>
+                </h1>
+              </div>
+            </div>
+          </nav>
+        </header>
+
+      <section id="content" role="main">
+        <header class="aui-page-header">
+          <div class="aui-page-header-inner">
+            <div class="aui-page-header-main">
+              <h1>Tabs</h1>
+            </div>
+          </div>
+        </header>
+        <div class="aui-page-panel">
+          <div class="aui-page-panel-inner">
+            <section class="aui-page-panel-content">
+              <h2>Summary</h2>
+              <p>
+                An optional component providing spin.js, a highly customisable javascript
+                spinner. Note that this is a separate component from the simple wait icon
+                included in AUI icons.
+              </p>
+
+              <h3>Example</h3>
+
+              <div class="aui-flatpack-example">
+                <div class="aui-tabs horizontal-tabs" id="tabs-example1" role="application">
+                  <ul class="tabs-menu" role="tablist">
+                    <li class="menu-item active-tab" role="presentation">
+                      <a href="#tabs-example-first" id="aui-uid-0" role="tab" aria-selected="true">Designers</a>
+                    </li>
+                    <li class="menu-item" role="presentation">
+                      <a href="#tabs-example-second" id="aui-uid-1" role="tab" aria-selected="false">Developers</a>
+                    </li>
+                    <li class="menu-item" role="presentation">
+                      <a href="#tabs-example-third" id="aui-uid-2" role="tab" aria-selected="false">PMs</a>
+                    </li>
+                  </ul>
+                  <div class="tabs-pane active-pane" id="tabs-example-first" role="tabpanel" aria-hidden="false" aria-labelledby="aui-uid-0">
+                    <h3>Designers</h3>
+                    <table class="aui">
+                      <thead>
+                          <tr>
+                              <th id="basic-number">#</th>
+                              <th id="basic-fname">First name</th>
+                              <th id="basic-lname">Last name</th>
+                              <th id="basic-username">Username</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          <tr>
+                              <td headers="basic-number">1</td>
+                              <td headers="basic-fname">Matt</td>
+                              <td headers="basic-lname">Bond</td>
+                              <td headers="basic-username">mbond</td>
+                          </tr>
+                          <tr>
+                              <td headers="basic-number">2</td>
+                              <td headers="basic-fname">Ross</td>
+                              <td headers="basic-lname">Chaldecott</td>
+                              <td headers="basic-username">rchaldecott</td>
+                          </tr>
+                          <tr>
+                              <td headers="basic-number">3</td>
+                              <td headers="basic-fname">Henry</td>
+                              <td headers="basic-lname">Tapia</td>
+                              <td headers="basic-username">htapia</td>
+                          </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="tabs-pane" id="tabs-example-second" role="tabpanel" aria-hidden="true" aria-labelledby="aui-uid-1">
+                        <h3>Developers</h3>
+                        <table class="aui">
+                            <thead>
+                                <tr>
+                                    <th id="basic-number">#</th>
+                                    <th id="basic-fname">First name</th>
+                                    <th id="basic-lname">Last name</th>
+                                    <th id="basic-username">Username</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td headers="basic-number">4</td>
+                                    <td headers="basic-fname">Seb</td>
+                                    <td headers="basic-lname">Ruiz</td>
+                                    <td headers="basic-username">sruiz</td>
+                                </tr>
+                                <tr>
+                                    <td headers="basic-number">7</td>
+                                    <td headers="basic-fname">Sean</td>
+                                    <td headers="basic-lname">Curtis</td>
+                                    <td headers="basic-username">scurtis</td>
+                                </tr>
+                                <tr>
+                                    <td headers="basic-number">8</td>
+                                    <td headers="basic-fname">Matthew</td>
+                                    <td headers="basic-lname">Watson</td>
+                                    <td headers="basic-username">mwatson</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tabs-pane" id="tabs-example-third" role="tabpanel" aria-hidden="true" aria-labelledby="aui-uid-2">
+                        <h3>Product management</h3>
+                        <table class="aui">
+                            <thead>
+                                <tr>
+                                    <th id="basic-number">#</th>
+                                    <th id="basic-fname">First name</th>
+                                    <th id="basic-lname">Last name</th>
+                                    <th id="basic-username">Username</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td headers="basic-number">5</td>
+                                    <td headers="basic-fname">Jens</td>
+                                    <td headers="basic-lname">Schumacher</td>
+                                    <td headers="basic-username">jschumacher</td>
+                                </tr>
+                                <tr>
+                                    <td headers="basic-number">6</td>
+                                    <td headers="basic-fname">Sten</td>
+                                    <td headers="basic-lname">Pittet</td>
+                                    <td headers="basic-username">spittet</td>
+                                </tr>
+                                <tr>
+                                    <td headers="basic-number">9</td>
+                                    <td headers="basic-fname">James</td>
+                                    <td headers="basic-lname">Dumay</td>
+                                    <td headers="basic-username">jdumay</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
         </div>
-        <div class="tabs-pane" id="tabs-example-third" role="tabpanel" aria-hidden="true" aria-labelledby="aui-uid-2">
-            <h3>Product management</h3>
-            <table class="aui">
-                <thead>
-                    <tr>
-                        <th id="basic-number">#</th>
-                        <th id="basic-fname">First name</th>
-                        <th id="basic-lname">Last name</th>
-                        <th id="basic-username">Username</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td headers="basic-number">5</td>
-                        <td headers="basic-fname">Jens</td>
-                        <td headers="basic-lname">Schumacher</td>
-                        <td headers="basic-username">jschumacher</td>
-                    </tr>
-                    <tr>
-                        <td headers="basic-number">6</td>
-                        <td headers="basic-fname">Sten</td>
-                        <td headers="basic-lname">Pittet</td>
-                        <td headers="basic-username">spittet</td>
-                    </tr>
-                    <tr>
-                        <td headers="basic-number">9</td>
-                        <td headers="basic-fname">James</td>
-                        <td headers="basic-lname">Dumay</td>
-                        <td headers="basic-username">jdumay</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+      </section>
+
+      <footer id="footer" role="contentinfo">
+          <section class="footer-body">
+            <ul>
+              <li>I ♥ AUI</li>
+            </ul>
+            <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+          </section>
+        </footer>
     </div>
-  </div>
-</section>
+  </body>
+
+</html>

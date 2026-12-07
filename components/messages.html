@@ -1,91 +1,162 @@
----
-layout: components
-title: Messages
----
+<!DOCTYPE html>
+<html>
 
-<section class="aui-page-panel-content">
-  <h2>Summary</h2>
-  <p>
-    Messages are the primary method for providing system feedback in the product
-    user interface. Messages include notifications of various kinds: alerts,
-    confirmations, notices, warnings, info and errors.
-  </p>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <title>Messages</title>
 
-  <h3>Example</h3>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
 
-  <div class="aui-flatpack-example">
-    <p>
-      <div class="aui-message">
-        <p class="title">
-          <strong>Backup stale</strong>
-        </p>
-        <p> This instance was last backed up on Thursday.</p>
-      </div>
-    </p>
+    <!--  AUI Core -->
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
 
-    <p>
-      <div class="aui-message aui-message-warning closeable">
-        <p class="title">
-          <strong>Backup stale</strong>
-        </p>
-        <p> This instance was last backed up on Thursday.</p>
-      </div>
-    </p>
+    <!-- AUI Experimental components -->
+    <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
 
-    <p>
-      <div class="aui-message aui-message-error">
-        <p class="title">
-          <strong>Backup stale</strong>
-        </p>
-        <p> This instance was last backed up on Thursday.</p>
-      </div>
-    </p>
+    <!-- AUI Datepicker and Soy templates -->
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
 
-    <p>
-      <div class="aui-message aui-message-success">
-        <p class="title">
-          <strong>Backup stale</strong>
-        </p>
-        <p> This instance was last backed up on Thursday.</p>
-      </div>
-    </p>
+    <style>
+    .aui-flatpack-example {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        margin: 10px 0 20px 0;
+        padding: 20px;
+    }
+    </style>
+  </head>
 
-    <p>
-      <div class="aui-message aui-message-hint">
-        <p class="title">
-          <strong>Backup stale</strong>
-        </p>
-        <p> This instance was last backed up on Thursday.</p>
-      </div>
-    </p>
+  <body class="aui-page-fixed">
+    <div id="page">
+      <header id="header" role="banner">
+        <nav class="aui-header aui-dropdown2-trigger-group" role="navigation">
+          <div class="aui-header-inner">
+            <div class="aui-header-primary">
+              <h1 id="logo" class="aui-header-logo aui-header-logo-aui">
+                <a href="/"><span class="aui-header-logo-device">AUI</span></a>
+              </h1>
+            </div>
+          </div>
+        </nav>
+      </header>
 
-  </div>
-  <div class="aui-flatpack-example">
-    <h4>Inserted with JS</h4>
-    <p>
-      <div id="aui-message-bar"></div>
-    </p>
-    <p>
-      <div id="custom-context"></div>
-    </p>
+      <section id="content" role="main">
+        <header class="aui-page-header">
+          <div class="aui-page-header-inner">
+            <div class="aui-page-header-main">
+              <h1>Messages</h1>
+            </div>
+          </div>
+        </header>
+        <div class="aui-page-panel">
+          <div class="aui-page-panel-inner">
+            <section class="aui-page-panel-content">
+              <h2>Summary</h2>
+              <p>
+                Messages are the primary method for providing system feedback in the product
+                user interface. Messages include notifications of various kinds: alerts,
+                confirmations, notices, warnings, info and errors.
+              </p>
 
-    <script>
-      AJS.$(document).ready(function() {
-        AJS.messages.success({
-          title: 'Success!',
-          body: 'You have backed up your system!'
-        });
+              <h3>Example</h3>
 
-        AJS.messages.generic("#custom-context", {
-          title: 'Custom Context Demo',
-          body: '<p>Because you often need to specify where the message goes.</p>',
-          fadeout: true
-        });
+              <div class="aui-flatpack-example">
+                <p>
+                  <div class="aui-message">
+                    <p class="title">
+                      <strong>Backup stale</strong>
+                    </p>
+                    <p> This instance was last backed up on Thursday.</p>
+                  </div>
+                </p>
 
-        document.addEventListener('aui-message-close', function(e) {
-          AJS.log('Message id: ' + e.target.attr('id'));
-        });
-      });
-    </script>
-  </div>
-</section>
+                <p>
+                  <div class="aui-message aui-message-warning closeable">
+                    <p class="title">
+                      <strong>Backup stale</strong>
+                    </p>
+                    <p> This instance was last backed up on Thursday.</p>
+                  </div>
+                </p>
+
+                <p>
+                  <div class="aui-message aui-message-error">
+                    <p class="title">
+                      <strong>Backup stale</strong>
+                    </p>
+                    <p> This instance was last backed up on Thursday.</p>
+                  </div>
+                </p>
+
+                <p>
+                  <div class="aui-message aui-message-success">
+                    <p class="title">
+                      <strong>Backup stale</strong>
+                    </p>
+                    <p> This instance was last backed up on Thursday.</p>
+                  </div>
+                </p>
+
+                <p>
+                  <div class="aui-message aui-message-hint">
+                    <p class="title">
+                      <strong>Backup stale</strong>
+                    </p>
+                    <p> This instance was last backed up on Thursday.</p>
+                  </div>
+                </p>
+
+              </div>
+              <div class="aui-flatpack-example">
+                <h4>Inserted with JS</h4>
+                <p>
+                  <div id="aui-message-bar"></div>
+                </p>
+                <p>
+                  <div id="custom-context"></div>
+                </p>
+
+                <script>
+                  AJS.$(document).ready(function() {
+                    AJS.messages.success({
+                      title: 'Success!',
+                      body: 'You have backed up your system!'
+                    });
+
+                    AJS.messages.generic("#custom-context", {
+                      title: 'Custom Context Demo',
+                      body: '<p>Because you often need to specify where the message goes.</p>',
+                      fadeout: true
+                    });
+
+                    document.addEventListener('aui-message-close', function(e) {
+                      AJS.log('Message id: ' + e.target.attr('id'));
+                    });
+                  });
+                </script>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <footer id="footer" role="contentinfo">
+        <section class="footer-body">
+          <ul>
+            <li>I ♥ AUI</li>
+          </ul>
+          <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+        </section>
+      </footer>
+    </div>
+  </body>
+
+</html>
