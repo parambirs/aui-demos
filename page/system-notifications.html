@@ -1,58 +1,89 @@
----
-layout: page
-title: System notifications
----
+<!DOCTYPE html>
+<html>
 
-<body>
-  <section id="content-example" role="main" class="aui-page-notification aui-page-size-medium">
-    <div class="aui-page-panel">
-      <div class="aui-page-panel-inner">
-        <section class="aui-page-panel-content">
-          <h1>Down for maintenance</h1>
-          <div class="aui-page-notification-description">
-            <p><strong>EAC is being upgraded</strong> and should be back online by 6:00 pm Sydney time.</p>
-          </div>
-          <form action="#" id="d" class="aui top-label">
-            <div class="field-group">
-              <input type="text" class="text" id="d-email" aria-label="Email address"
-                name="d-email" title="email" placeholder="Enter your email address">
-              <input type="submit" class="aui-button aui-button-primary" id="submit"
-                name="submit" value="Subscribe to updates">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=EDGE">
+    <title>System notifications</title>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/sinon.js/1.15.4/sinon.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.2.0/require.min.js"></script>
+
+    <!--  AUI Core -->
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui.js"></script>
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.19/css/aui.css" media="all">
+
+    <!-- AUI Experimental components -->
+    <!-- <script src="//cdn.rawgit.com/jrburke/almond/0.3.0/almond.js"></script> -->
+    <link rel="stylesheet" href="//aui-cdn.atlassian.com/aui-adg/5.9.1/css/aui-experimental.css" media="all">
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-experimental.js"></script>
+
+    <!-- AUI Datepicker and Soy templates -->
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-datepicker.js"></script>
+    <script src="//aui-cdn.atlassian.com/aui-adg/5.9.19/js/aui-soy.js"></script>
+
+    <style>
+    .aui-flatpack-example {
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        margin: 10px 0 20px 0;
+        padding: 20px;
+    }
+    </style>
+  </head>
+
+  <body>
+    <section id="content-example" role="main" class="aui-page-notification aui-page-size-medium">
+      <div class="aui-page-panel">
+        <div class="aui-page-panel-inner">
+          <section class="aui-page-panel-content">
+            <h1>Down for maintenance</h1>
+            <div class="aui-page-notification-description">
+              <p><strong>EAC is being upgraded</strong> and should be back online by 6:00 pm Sydney time.</p>
             </div>
-          </form>
-        </section>
-      </div>
-    </div>
-
-    <div class="aui-page-notification-details">
-      <div class="aui-page-notification-details-header">
-        <strong>Last updated</strong> 11:52 AEST, November 28 2013
-      </div>
-
-      <div class="aui-page-notification-details-header">
-        <div class="aui-page-notification-details-header-expander">
-          <a id="more-details-trigger-1" data-replace-text="Hide detailed error message"
-            class="aui-expander-trigger" aria-controls="more-details-content">Show detailed error message></a>
+            <form action="#" id="d" class="aui top-label">
+              <div class="field-group">
+                <input type="text" class="text" id="d-email" aria-label="Email address"
+                  name="d-email" title="email" placeholder="Enter your email address">
+                <input type="submit" class="aui-button aui-button-primary" id="submit"
+                  name="submit" value="Subscribe to updates">
+              </div>
+            </form>
+          </section>
         </div>
       </div>
 
-      <div id="more-details-content" class="aui-page-notification-details-content aui-expander-content" aria-expanded="false" aria-hidden="true">
-        <h2>very issue</h2>
-        <h3>wow</h3>
-        <p>such problems</p>
-        <h3>much inform</h3>
-        <p>how fix?</p>
-        <h3>many stacktrace</h3>
-        <p>oh wow</p>
+      <div class="aui-page-notification-details">
+        <div class="aui-page-notification-details-header">
+          <strong>Last updated</strong> 11:52 AEST, November 28 2013
+        </div>
+
+        <div class="aui-page-notification-details-header">
+          <div class="aui-page-notification-details-header-expander">
+            <a id="more-details-trigger-1" data-replace-text="Hide detailed error message"
+              class="aui-expander-trigger" aria-controls="more-details-content">Show detailed error message></a>
+          </div>
+        </div>
+
+        <div id="more-details-content" class="aui-page-notification-details-content aui-expander-content" aria-expanded="false" aria-hidden="true">
+          <h2>very issue</h2>
+          <h3>wow</h3>
+          <p>such problems</p>
+          <h3>much inform</h3>
+          <p>how fix?</p>
+          <h3>many stacktrace</h3>
+          <p>oh wow</p>
+        </div>
       </div>
-    </div>
-  </section>
-  <footer id="footer" role="contentinfo">
-    <section class="footer-body">
-      <ul>
-        <li>I ♥ AUI</li>
-      </ul>
-      <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
     </section>
-  </footer>
-</body>
+    <footer id="footer" role="contentinfo">
+      <section class="footer-body">
+        <ul>
+          <li>I ♥ AUI</li>
+        </ul>
+        <div id="footer-logo"><a href="http://www.atlassian.com/" target="_blank">Atlassian</a></div>
+      </section>
+    </footer>
+  </body>
+</html>
